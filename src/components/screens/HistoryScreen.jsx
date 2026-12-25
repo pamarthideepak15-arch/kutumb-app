@@ -42,7 +42,7 @@ export default function HistoryScreen({
 
       {/* Clean Segmented Filter Tabs */}
       <div className="px-5 pt-3 pb-2 bg-white shrink-0">
-        <div className="grid grid-cols-4 gap-1 p-1 rounded-[12px] bg-[#F5EFEA] border border-[#EDE4DC]">
+        <div className="grid grid-cols-4 gap-1 p-1 rounded-[12px] bg-[#F0F9FF] border border-[#BAE6FD]">
           {FILTER_TABS.map((tab) => {
             const active = historyFilter === tab.id;
             return (
@@ -52,7 +52,7 @@ export default function HistoryScreen({
                 onClick={() => setHistoryFilter(tab.id)}
                 className={`py-1.5 rounded-[9px] text-[12.5px] font-medium transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#15803D] text-white font-semibold shadow-xs'
+                    ? 'bg-[#0284C7] text-white font-semibold shadow-xs'
                     : 'text-[#665C54] hover:text-[#181411]'
                 }`}
               >
@@ -72,7 +72,7 @@ export default function HistoryScreen({
           Object.entries(groupedLogs).map(([dateLabel, logs]) => (
             <div key={dateLabel}>
               {/* Sticky Date Header */}
-              <div className="sticky top-0 z-10 px-5 pt-3 pb-2 bg-white/95 backdrop-blur-xs border-b border-[#F3EFEA] text-[12.5px] font-semibold text-[#5C524A]">
+              <div className="sticky top-0 z-10 px-5 pt-3 pb-2 bg-white/95 backdrop-blur-xs border-b border-[#E0F2FE] text-[12.5px] font-semibold text-[#0369A1]">
                 {dateLabel}
               </div>
 
@@ -84,12 +84,12 @@ export default function HistoryScreen({
                   ? '#FDECEC'
                   : isIncoming
                     ? '#E7F5EC'
-                    : '#F0FDF4';
+                    : '#E0F2FE';
                 const badgeColor = isMissed
                   ? COLORS.danger
                   : isIncoming
                     ? COLORS.online
-                    : '#15803D';
+                    : '#0284C7';
                 const titleLabel = isMissed
                   ? `Missed ${isVideo ? 'video' : 'voice'}`
                   : `${isIncoming ? 'Incoming' : 'Outgoing'} ${
@@ -138,7 +138,7 @@ export default function HistoryScreen({
                             <span>{log.time}</span>
                           </span>
                           {log.duration && (
-                            <span className="px-1.5 py-0.5 rounded-[6px] bg-[#F5EFEA] text-[#5C524A] text-[11px] font-medium leading-none">
+                            <span className="px-1.5 py-0.5 rounded-[6px] bg-[#E0F2FE] text-[#0369A1] text-[11px] font-medium leading-none">
                               {log.duration}
                             </span>
                           )}
@@ -151,7 +151,7 @@ export default function HistoryScreen({
                         type="button"
                         disabled={!isStudentOnline}
                         onClick={() => onStartCall(isVideo ? 'video' : 'voice')}
-                        className="w-10 h-10 rounded-[10px] bg-[#F0FDF4] hover:bg-[#DCFCE7] flex items-center justify-center text-[#15803D] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        className="w-10 h-10 rounded-[10px] bg-[#F0F9FF] hover:bg-[#E0F2FE] flex items-center justify-center text-[#0284C7] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                         aria-label="Call back"
                       >
                         {isVideo ? (

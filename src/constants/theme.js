@@ -1,15 +1,15 @@
-// Unified Design System Tokens (Connect Green & Pure White)
+// Unified Design System Tokens (Calm Sky & Pure White)
 export const COLORS = {
-  brandPrimary: '#15803D', // Connect Green
-  brandPrimaryDeep: '#166534',
-  espresso: '#14261B',
-  callCanvas: '#09140E',
+  brandPrimary: '#0284C7', // Calm Sky
+  brandPrimaryDeep: '#0369A1',
+  espresso: '#0F172A',
+  callCanvas: '#07131D',
   canvas: '#FFFFFF',
   surface: '#FFFFFF',
-  tonal: '#F0FDF4',
-  hairline: '#BBF7D0',
-  textPrimary: '#181411',
-  textSecondary: '#665C54',
+  tonal: '#F0F9FF',
+  hairline: '#BAE6FD',
+  textPrimary: '#0F172A',
+  textSecondary: '#475569',
   textMuted: '#9E9E9E',
   online: '#236B3B',
   danger: '#C62828',
