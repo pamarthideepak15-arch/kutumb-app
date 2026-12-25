@@ -19,7 +19,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-white overflow-y-auto">
+    <div className="flex-1 w-full flex flex-col bg-white overflow-y-auto overflow-x-hidden">
       {/* Top Warm Illustrated Home-to-Hostel Hero */}
       <div className="relative flex-1 min-h-[120px] max-h-[48dvh] sm:max-h-none sm:flex-none sm:h-[51%] sm:min-h-[330px] w-full bg-white overflow-hidden">
         <img
@@ -45,7 +45,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#181411] leading-tight">
           Parent sign in
         </h1>
-        <p className="text-[14.5px] font-normal text-[#665C54] mt-1.5 whitespace-nowrap">
+        <p className="text-[14.5px] font-normal text-[#665C54] mt-1.5">
           Enter your hostel-registered number.
         </p>
 
@@ -83,7 +83,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
               }, 180);
             }}
             placeholder="Enter 10-digit number"
-            className="flex-1 bg-transparent pl-3 text-[16px] font-normal text-[#181411] placeholder:text-[#9E9E9E] focus:outline-none tracking-[0.01em]"
+            className="flex-1 min-w-0 w-full bg-transparent pl-3 text-[16px] font-normal text-[#181411] placeholder:text-[#9E9E9E] focus:outline-none tracking-[0.01em]"
             style={{ fontVariantNumeric: 'tabular-nums' }}
           />
         </div>

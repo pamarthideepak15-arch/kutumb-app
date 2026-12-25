@@ -64,7 +64,7 @@ export default function OtpScreen({
   const isOtpComplete = otp.every((d) => d !== '');
 
   return (
-    <div className="flex-1 flex flex-col bg-white overflow-y-auto">
+    <div className="flex-1 w-full flex flex-col bg-white overflow-y-auto overflow-x-hidden">
       {/* Same Top Illustrated Hero */}
       <div className="relative flex-1 min-h-[120px] max-h-[48dvh] sm:max-h-none sm:flex-none sm:h-[51%] sm:min-h-[330px] w-full bg-white overflow-hidden">
         <img
