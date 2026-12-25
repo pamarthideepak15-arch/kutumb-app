@@ -30,7 +30,7 @@ export default function AudioCallScreen({
       className="relative flex-1 flex flex-col justify-between px-5 pt-12 pb-8 text-white overflow-hidden"
       style={{
         background:
-          'radial-gradient(circle at 50% 35%, #2E1065 0%, #1E103C 50%, #0F0A1A 100%)',
+          'radial-gradient(circle at 50% 35%, #14532D 0%, #0F291A 50%, #09140E 100%)',
       }}
     >
       <CallWallpaperPattern />

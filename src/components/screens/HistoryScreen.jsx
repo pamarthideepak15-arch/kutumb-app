@@ -52,7 +52,7 @@ export default function HistoryScreen({
                 onClick={() => setHistoryFilter(tab.id)}
                 className={`py-1.5 rounded-[9px] text-[12.5px] font-medium transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#6D28D9] text-white font-semibold shadow-xs'
+                    ? 'bg-[#15803D] text-white font-semibold shadow-xs'
                     : 'text-[#665C54] hover:text-[#181411]'
                 }`}
               >
@@ -84,12 +84,12 @@ export default function HistoryScreen({
                   ? '#FDECEC'
                   : isIncoming
                     ? '#E7F5EC'
-                    : '#F5F3FF';
+                    : '#F0FDF4';
                 const badgeColor = isMissed
                   ? COLORS.danger
                   : isIncoming
                     ? COLORS.online
-                    : '#6D28D9';
+                    : '#15803D';
                 const titleLabel = isMissed
                   ? `Missed ${isVideo ? 'video' : 'voice'}`
                   : `${isIncoming ? 'Incoming' : 'Outgoing'} ${
@@ -151,7 +151,7 @@ export default function HistoryScreen({
                         type="button"
                         disabled={!isStudentOnline}
                         onClick={() => onStartCall(isVideo ? 'video' : 'voice')}
-                        className="w-10 h-10 rounded-[10px] bg-[#F5F3FF] hover:bg-[#EDE9FE] flex items-center justify-center text-[#6D28D9] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        className="w-10 h-10 rounded-[10px] bg-[#F0FDF4] hover:bg-[#DCFCE7] flex items-center justify-center text-[#15803D] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                         aria-label="Call back"
                       >
                         {isVideo ? (

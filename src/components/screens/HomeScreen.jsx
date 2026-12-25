@@ -59,15 +59,15 @@ export default function HomeScreen({
         </div>
 
         {/* Primary Student Card with Wrap-Around Room Ribbon */}
-        <section className="relative bg-white rounded-[20px] border border-[#DDD6FE] shadow-[0_6px_22px_rgba(24,20,17,0.05)]">
+        <section className="relative bg-white rounded-[20px] border border-[#BBF7D0] shadow-[0_6px_22px_rgba(24,20,17,0.05)]">
           {/* Soft-Filled Card Header Strip */}
-          <div className="relative flex items-center justify-between gap-2 pr-4 py-2.5 bg-[#EDE9FE] border-b border-[#DDD6FE] rounded-t-[19px]">
+          <div className="relative flex items-center justify-between gap-2 pr-4 py-2.5 bg-[#DCFCE7] border-b border-[#BBF7D0] rounded-t-[19px]">
             {/* Wrap-Around Hostel Ribbon */}
             <div className="relative -ml-2 shrink-0">
                 <div
                   className="pl-4 pr-4 py-1 text-[12px] font-semibold tracking-[0.01em] shadow-xs"
                   style={{
-                    backgroundColor: '#6D28D9',
+                    backgroundColor: '#15803D',
                     color: '#FFFFFF',
                     clipPath:
                       'polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%)',
@@ -78,7 +78,7 @@ export default function HomeScreen({
                 </div>
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 -bottom-[6px] w-0 h-0 border-t-[6px] border-t-[#4C1D95] border-l-[8px] border-l-transparent"
+                  className="absolute left-0 -bottom-[6px] w-0 h-0 border-t-[6px] border-t-[#14532D] border-l-[8px] border-l-transparent"
                 />
               </div>
 
@@ -116,7 +116,7 @@ export default function HomeScreen({
                 </div>
               </div>
 
-              <span className="px-2.5 py-1 rounded-[8px] bg-[#F5F3FF] border border-[#DDD6FE] text-[#6D28D9] text-[12px] font-semibold shrink-0">
+              <span className="px-2.5 py-1 rounded-[8px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D] text-[12px] font-semibold shrink-0">
                 {STUDENT_PROFILE.room}
               </span>
             </div>
@@ -127,11 +127,11 @@ export default function HomeScreen({
                 type="button"
                 disabled={!isStudentOnline}
                 onClick={() => onStartCall('video')}
-                className="h-[42px] rounded-[12px] px-3 flex items-center justify-center gap-2 bg-[#FAFAFF] border border-[#DDD6FE] hover:bg-[#F5F3FF] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#6D28D9]"
-                style={{ color: '#6D28D9' }}
+                className="h-[42px] rounded-[12px] px-3 flex items-center justify-center gap-2 bg-[#F8FFF9] border border-[#BBF7D0] hover:bg-[#F0FDF4] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#15803D]"
+                style={{ color: '#15803D' }}
               >
-                <span className="w-6 h-6 rounded-[8px] bg-[#EDE9FE] flex items-center justify-center shrink-0">
-                  <ModernVideoIcon className="w-3.5 h-3.5 text-[#6D28D9]" />
+                <span className="w-6 h-6 rounded-[8px] bg-[#DCFCE7] flex items-center justify-center shrink-0">
+                  <ModernVideoIcon className="w-3.5 h-3.5 text-[#15803D]" />
                 </span>
                 <span className="text-[13.5px] font-medium leading-none">
                   Video Call
@@ -142,8 +142,8 @@ export default function HomeScreen({
                 type="button"
                 disabled={!isStudentOnline}
                 onClick={() => onStartCall('voice')}
-                className="h-[42px] rounded-[12px] px-3 flex items-center justify-center gap-2 text-white transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#6D28D9]"
-                style={{ backgroundColor: '#6D28D9' }}
+                className="h-[42px] rounded-[12px] px-3 flex items-center justify-center gap-2 text-white transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#15803D]"
+                style={{ backgroundColor: '#15803D' }}
               >
                 <span className="w-6 h-6 rounded-[8px] bg-white/18 flex items-center justify-center shrink-0">
                   <ModernPhoneIcon className="w-3.5 h-3.5 text-white" />
@@ -164,7 +164,7 @@ export default function HomeScreen({
             </h3>
             <button
               onClick={() => onNavigate('history')}
-              className="text-[12.5px] font-semibold text-[#6D28D9] flex items-center gap-0.5 cursor-pointer"
+              className="text-[12.5px] font-semibold text-[#15803D] flex items-center gap-0.5 cursor-pointer"
             >
               All history
               <ModernChevronRightIcon className="w-3.5 h-3.5" />
@@ -187,7 +187,7 @@ export default function HomeScreen({
                 ? COLORS.danger
                 : isIncoming
                   ? COLORS.online
-                  : '#6D28D9';
+                  : '#15803D';
 
               return (
                 <button
@@ -248,7 +248,7 @@ export default function HomeScreen({
                       </div>
                     </div>
                   </div>
-                  <span className="w-9 h-9 rounded-[10px] bg-[#F5F3FF] flex items-center justify-center text-[#6D28D9]">
+                  <span className="w-9 h-9 rounded-[10px] bg-[#F0FDF4] flex items-center justify-center text-[#15803D]">
                     {log.type === 'video' ? (
                       <ModernVideoIcon className="w-4 h-4" />
                     ) : (
@@ -263,10 +263,10 @@ export default function HomeScreen({
 
         {/* Compact Ringtone Permission Card Below Recent Calls */}
         {showRingBanner && (
-          <div className="mt-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-[14px] bg-[#F5F3FF] border border-[#DDD6FE]">
+          <div className="mt-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-[14px] bg-[#F0FDF4] border border-[#BBF7D0]">
             <div className="flex items-center gap-2 min-w-0">
-              <BellAlertIcon className="w-4 h-4 text-[#6D28D9] shrink-0" />
-              <span className="text-[12.5px] font-medium text-[#2E1065] truncate">
+              <BellAlertIcon className="w-4 h-4 text-[#15803D] shrink-0" />
+              <span className="text-[12.5px] font-medium text-[#14532D] truncate">
                 Turn on call ringtone
               </span>
             </div>
@@ -274,14 +274,14 @@ export default function HomeScreen({
               <button
                 type="button"
                 onClick={onAllowRingBanner}
-                className="px-3 py-1 rounded-[10px] bg-[#6D28D9] hover:bg-[#5B21B6] text-[12px] font-medium text-white shadow-xs transition-all active:scale-95 cursor-pointer"
+                className="px-3 py-1 rounded-[10px] bg-[#15803D] hover:bg-[#166534] text-[12px] font-medium text-white shadow-xs transition-all active:scale-95 cursor-pointer"
               >
                 Enable
               </button>
               <button
                 type="button"
                 onClick={onDismissRingBanner}
-                className="w-6 h-6 rounded-[8px] flex items-center justify-center text-[#6D28D9]/70 hover:text-[#2E1065] hover:bg-black/5 transition-colors cursor-pointer"
+                className="w-6 h-6 rounded-[8px] flex items-center justify-center text-[#15803D]/70 hover:text-[#14532D] hover:bg-black/5 transition-colors cursor-pointer"
                 aria-label="Dismiss"
               >
                 <ModernCloseIcon className="w-3.5 h-3.5" />

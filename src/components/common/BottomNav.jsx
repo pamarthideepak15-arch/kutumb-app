@@ -22,9 +22,9 @@ export default function BottomNav({ active, onNavigate }) {
               key={tab.id}
               type="button"
               onClick={() => onNavigate(tab.id)}
-              className={`flex flex-col items-center justify-center flex-1 py-2 rounded-[16px] gap-0.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] ${
+              className={`flex flex-col items-center justify-center flex-1 py-2 rounded-[16px] gap-0.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] ${
                 isActive
-                  ? 'bg-[#EDE9FE]'
+                  ? 'bg-[#DCFCE7]'
                   : 'hover:bg-[#FAFAFA]'
               }`}
             >
