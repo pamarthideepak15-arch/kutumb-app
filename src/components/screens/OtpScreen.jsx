@@ -66,7 +66,7 @@ export default function OtpScreen({
   return (
     <div className="flex-1 flex flex-col bg-white overflow-y-auto">
       {/* Same Top Illustrated Hero */}
-      <div className="relative h-[51%] min-h-[330px] w-full bg-white overflow-hidden shrink-0">
+      <div className="relative flex-1 min-h-[130px] max-h-[48dvh] sm:max-h-none sm:flex-none sm:h-[51%] sm:min-h-[330px] w-full bg-white overflow-hidden">
         <img
           src="/images/login-hero.jpg"
           alt="Parents at home connecting on a video call with their child at the hostel"
@@ -85,7 +85,7 @@ export default function OtpScreen({
       {/* Bottom White Sheet Matching Login Sheet Geometry */}
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 -mt-14 flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(28px,env(safe-area-inset-bottom))] sm:pb-6"
+        className="relative z-10 -mt-12 sm:-mt-14 shrink-0 sm:flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(28px,env(safe-area-inset-bottom))] sm:pb-6"
       >
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#181411] leading-tight">
           Enter verification code
