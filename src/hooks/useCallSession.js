@@ -260,6 +260,11 @@ export function useCallSession({ setScreen, onAddCallLog, showToast }) {
     showToast(nextFront ? 'Front camera' : 'Rear camera');
 
     if (callType === 'video' && !isCameraOff) {
+      // Stop active camera track first so Android WebView releases the hardware camera
+      if (streamRef.current) {
+        stopMediaStream(streamRef.current);
+        streamRef.current = null;
+      }
       const { stream } = await acquireMediaStream({
         video: true,
         facingMode: nextFront ? 'user' : 'environment',
