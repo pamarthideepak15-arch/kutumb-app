@@ -23,11 +23,15 @@ export default function MinimizedCallBar({
   callType,
   callState,
   callSeconds,
+  localStream,
+  isCameraOff,
+  isFrontCamera,
   onRestore,
   onEndCall,
 }) {
   const [pos, setPos] = useState(null);
   const widgetRef = useRef(null);
+  const videoRef = useRef(null);
   const dragRef = useRef({
     dragging: false,
     moved: false,
@@ -38,6 +42,17 @@ export default function MinimizedCallBar({
     latestX: 0,
     latestY: 0,
   });
+
+  const hasLiveVideo =
+    callType === 'video' &&
+    Boolean(localStream?.getVideoTracks()?.length) &&
+    !isCameraOff;
+
+  useEffect(() => {
+    if (visible && hasLiveVideo && videoRef.current) {
+      videoRef.current.srcObject = localStream;
+    }
+  }, [visible, hasLiveVideo, localStream]);
 
   // Reset position when call ends so next call starts cleanly inside the frame
   useEffect(() => {
@@ -194,9 +209,33 @@ export default function MinimizedCallBar({
         }}
       >
         <div className="w-full h-full flex flex-col items-center justify-center relative pointer-events-none">
+          {hasLiveVideo ? (
+            <>
+              <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                muted
+                className={`absolute inset-0 w-full h-full object-cover ${
+                  isFrontCamera ? '-scale-x-100' : ''
+                }`}
+              />
+              <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/65 to-transparent" />
+            </>
+          ) : (
+            <>
+              <div className="w-11 h-11 rounded-full bg-white/12 border border-white/15 flex items-center justify-center text-[14px] font-semibold text-white">
+                {STUDENT_PROFILE.initials}
+              </div>
+              <span className="text-[11px] font-medium text-white/80 mt-1.5 truncate max-w-[80px]">
+                {STUDENT_PROFILE.name}
+              </span>
+            </>
+          )}
+
           {/* Top timer badge */}
           <span
-            className="absolute top-2 left-2 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] bg-black/50 backdrop-blur-xs text-[10px] font-medium text-white"
+            className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] bg-black/55 backdrop-blur-xs text-[10px] font-medium text-white"
             style={{ fontVariantNumeric: 'tabular-nums' }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
@@ -205,16 +244,8 @@ export default function MinimizedCallBar({
             </span>
           </span>
 
-          {/* Center avatar */}
-          <div className="w-11 h-11 rounded-full bg-white/12 border border-white/15 flex items-center justify-center text-[14px] font-semibold text-white">
-            {STUDENT_PROFILE.initials}
-          </div>
-          <span className="text-[11px] font-medium text-white/80 mt-1.5 truncate max-w-[80px]">
-            {STUDENT_PROFILE.name}
-          </span>
-
           {/* Expand hint */}
-          <span className="absolute bottom-2 left-2 w-6 h-6 rounded-[8px] bg-black/45 flex items-center justify-center text-white/80">
+          <span className="absolute bottom-2 left-2 z-10 w-6 h-6 rounded-[8px] bg-black/55 flex items-center justify-center text-white/90">
             <ModernMaximizeIcon className="w-3 h-3" />
           </span>
         </div>

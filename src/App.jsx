@@ -132,6 +132,9 @@ export default function App() {
           callType={call.callType}
           callState={call.callState}
           callSeconds={call.callSeconds}
+          localStream={call.localStream}
+          isCameraOff={call.isCameraOff}
+          isFrontCamera={call.isFrontCamera}
           onRestore={call.restoreCall}
           onEndCall={call.endCall}
         />
