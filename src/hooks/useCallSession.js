@@ -285,6 +285,14 @@ export function useCallSession({ setScreen, onAddCallLog, showToast }) {
     }
   }, [callState, callType, setScreen]);
 
+  const terminateCallOnLogout = useCallback(() => {
+    soundService.stop();
+    clearStream();
+    setCallState('idle');
+    setIsPipMinimized(false);
+    setCallSeconds(0);
+  }, [clearStream]);
+
   return {
     callState,
     callDirection,
@@ -309,5 +317,6 @@ export function useCallSession({ setScreen, onAddCallLog, showToast }) {
     flipCamera,
     minimizeCall,
     restoreCall,
+    terminateCallOnLogout,
   };
 }

@@ -74,7 +74,7 @@ export default function OtpScreen({
         />
 
         {/* Top Brand Header in Exact Same Position as Login */}
-        <div className="relative z-10 px-5 pt-2.5 flex items-center gap-2.5">
+        <div className="relative z-10 px-5 pt-[max(14px,env(safe-area-inset-top))] sm:pt-2.5 flex items-center gap-2.5">
           <BrandLogo size={34} />
           <span className="text-[18px] font-semibold tracking-[-0.02em] text-[#110D0B]">
             Kutumb
@@ -85,7 +85,7 @@ export default function OtpScreen({
       {/* Bottom White Sheet Matching Login Sheet Geometry */}
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 -mt-14 flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-6"
+        className="relative z-10 -mt-14 flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(28px,env(safe-area-inset-bottom))] sm:pb-6"
       >
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#181411] leading-tight">
           Enter verification code
@@ -160,7 +160,7 @@ export default function OtpScreen({
 
         <button
           type="submit"
-          className="w-full h-[50px] mt-4 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#8D432E]"
+          className="w-full h-[50px] mt-5 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#8D432E]"
           style={{
             backgroundColor: isOtpComplete
               ? COLORS.brandPrimary
@@ -170,7 +170,7 @@ export default function OtpScreen({
           Verify &amp; Continue
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-auto pt-4">
+        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-auto pt-5">
           <ShieldCheckIcon
             className="w-4 h-4 text-[#8D432E]"
           />

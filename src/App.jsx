@@ -71,6 +71,7 @@ export default function App() {
   };
 
   const handleConfirmLogout = () => {
+    call.terminateCallOnLogout();
     setShowLogoutConfirm(false);
     saveAuthSession(null);
     setScreen('login');

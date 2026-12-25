@@ -16,7 +16,7 @@ export default function LogoutConfirmModal({ open, onCancel, onConfirm }) {
 
   return (
     <div
-      className="absolute inset-0 z-50 flex items-end sm:items-center justify-center bg-[#181411]/40 backdrop-blur-[2px] p-4"
+      className="absolute inset-0 z-50 flex items-center justify-center bg-[#181411]/40 backdrop-blur-[2px] p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="logout-dialog-title"
