@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #FFFFFF;
+    color: #181411;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes tickerSlideInUp {
+  0% {
+    transform: translateY(110%);
+    opacity: 0;
+    filter: blur(2px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes tickerSlideOutUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: translateY(-110%);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+.animate-ticker-in {
+  animation: tickerSlideInUp 1050ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+.animate-ticker-out {
+  animation: tickerSlideOutUp 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
