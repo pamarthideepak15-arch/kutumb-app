@@ -1,13 +1,13 @@
-// Unified Design System Tokens (Warm Saffron #EA6500 & Pure White)
+// Unified Design System Tokens (Terracotta #A04029 & Pure White)
 export const COLORS = {
-  brandPrimary: '#EA6500',
-  brandPrimaryDeep: '#C25300',
-  espresso: '#1E140B',
-  callCanvas: '#120802',
+  brandPrimary: '#A04029',
+  brandPrimaryDeep: '#85331F',
+  espresso: '#1E120E',
+  callCanvas: '#160B08',
   canvas: '#FFFFFF',
   surface: '#FFFFFF',
-  tonal: '#FFF7ED',
-  hairline: '#FED7AA',
+  tonal: '#FDF4F1',
+  hairline: '#F2C9BE',
   textPrimary: '#181411',
   textSecondary: '#665C54',
   textMuted: '#9E9E9E',

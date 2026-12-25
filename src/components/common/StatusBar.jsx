@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const HEADER_GRADIENT_STYLE = {
-  backgroundColor: '#FFF7ED',
+  backgroundColor: '#FDF4F1',
 };
 
 export default function StatusBar() {
