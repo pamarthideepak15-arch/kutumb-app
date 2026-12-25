@@ -7,7 +7,7 @@ export const HEADER_GRADIENT_STYLE = {
 export default function StatusBar({ isDarkOverlay, patterned }) {
   return (
     <div
-      className={`flex items-center justify-between px-6 pt-3 pb-2 text-[12px] font-semibold shrink-0 z-30 ${
+      className={`hidden sm:flex items-center justify-between px-6 pt-3 pb-2 text-[12px] font-semibold shrink-0 z-30 ${
         isDarkOverlay
           ? 'text-white/90 absolute top-0 left-0 right-0'
           : 'text-[#181411]'
