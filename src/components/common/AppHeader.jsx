@@ -9,7 +9,7 @@ import { HEADER_GRADIENT_STYLE } from './StatusBar';
 export default function AppHeader({ onLogout }) {
   return (
     <header
-      className="relative px-5 pt-[max(20px,env(safe-area-inset-top))] sm:pt-3 pb-3.5 rounded-b-[20px] border-b border-[#BAE6FD] shrink-0 overflow-hidden"
+      className="relative px-5 pt-[max(20px,env(safe-area-inset-top))] sm:pt-3 pb-3.5 rounded-b-[20px] border-b border-[#FED7AA] shrink-0 overflow-hidden"
       style={HEADER_GRADIENT_STYLE}
     >
       <div className="relative z-10 flex items-center justify-between gap-3">
@@ -23,7 +23,7 @@ export default function AppHeader({ onLogout }) {
         <button
           type="button"
           onClick={onLogout}
-          className="w-9 h-9 rounded-[10px] border border-[#E5E5E5] bg-white/70 flex items-center justify-center text-[#8C8C8C] hover:bg-white hover:text-[#525252] active:scale-95 transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
+          className="w-9 h-9 rounded-[10px] border border-[#E5E5E5] bg-white/70 flex items-center justify-center text-[#8C8C8C] hover:bg-white hover:text-[#525252] active:scale-95 transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA6500]"
           aria-label="Sign out"
         >
           <ModernLogoutIcon className="w-[18px] h-[18px]" />

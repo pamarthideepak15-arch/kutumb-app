@@ -123,7 +123,7 @@ export default function OtpScreen({
                     ?.scrollIntoView({ block: 'end', behavior: 'smooth' });
                 }, 180);
               }}
-              className={`h-[50px] text-center text-[20px] font-semibold rounded-[16px] border bg-white transition-all focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15 ${
+              className={`h-[50px] text-center text-[20px] font-semibold rounded-[16px] border bg-white transition-all focus:outline-none focus:border-[#EA6500] focus:ring-2 focus:ring-[#EA6500]/15 ${
                 digit ? 'border-[#A3A3A3] text-[#181411]' : 'border-[#D4D4D4] text-[#181411]'
               }`}
               style={{ fontVariantNumeric: 'tabular-nums' }}
@@ -151,7 +151,7 @@ export default function OtpScreen({
                   setResendTimer(30);
                   showToast('Verification code sent');
                 }}
-                className="font-medium text-[#0284C7] cursor-pointer focus-visible:outline-none focus-visible:underline"
+                className="font-medium text-[#EA6500] cursor-pointer focus-visible:outline-none focus-visible:underline"
               >
                 Resend code
               </button>
@@ -168,7 +168,7 @@ export default function OtpScreen({
 
         <button
           type="submit"
-          className="w-full h-[50px] mt-5 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0284C7]"
+          className="w-full h-[50px] mt-5 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EA6500]"
           style={{
             backgroundColor: isOtpComplete
               ? COLORS.brandPrimary
@@ -179,7 +179,7 @@ export default function OtpScreen({
         </button>
 
         <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-4 sm:mt-auto pt-1 sm:pt-5">
-          <ShieldCheckIcon className="w-4 h-4 text-[#0284C7]" />
+          <ShieldCheckIcon className="w-4 h-4 text-[#EA6500]" />
           <span>Secured with one-time verification</span>
         </div>
       </form>
