@@ -15,7 +15,7 @@ export default function IncomingCallScreen({ callType, onAccept, onDecline }) {
       className="relative flex-1 flex flex-col justify-between px-6 pt-20 pb-14 text-white overflow-hidden"
       style={{
         background:
-          'radial-gradient(circle at 50% 42%, #2B3B2E 0%, #171815 52%, #100C0A 100%)',
+          'radial-gradient(circle at 50% 42%, #2E1065 0%, #1A132B 52%, #0F0A1A 100%)',
       }}
     >
       <CallWallpaperPattern />
