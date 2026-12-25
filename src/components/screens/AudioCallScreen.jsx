@@ -23,6 +23,7 @@ export default function AudioCallScreen({
   onSwitchToVideo,
   onMinimize,
   onEndCall,
+  isNativePip = false,
 }) {
   return (
     <div
@@ -91,50 +92,52 @@ export default function AudioCallScreen({
       </div>
 
       {/* Bottom Thumb-Reach Zone: Exact Same Height & Dock Alignment as VideoCallScreen */}
-      <div className="relative z-10 flex flex-col items-center gap-3">
-        {callState === 'connected' ? (
-          <button
-            type="button"
-            onClick={onSwitchToVideo}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/15 text-[13px] font-medium text-white cursor-pointer transition-all active:scale-95"
-          >
-            <ModernVideoIcon className="w-4 h-4" />
-            <span>Switch to Video Call</span>
-          </button>
-        ) : (
-          <div className="h-10" />
-        )}
-
-        <div className="w-full flex items-center justify-around py-3 px-4 rounded-[28px] bg-white/12 backdrop-blur-xl border border-white/15 shadow-2xl">
-          <CallControlButton
-            compact
-            icon={isMuted ? ModernMicOffIcon : ModernMicIcon}
-            label={isMuted ? 'Unmute' : 'Mute'}
-            active={isMuted}
-            onClick={onToggleMute}
-          />
-          <CallControlButton
-            compact
-            icon={isSpeaker ? ModernSpeakerIcon : ModernSpeakerOffIcon}
-            label="Speaker"
-            active={isSpeaker}
-            onClick={onToggleSpeaker}
-          />
-          <div className="flex flex-col items-center gap-1.5">
+      {!isNativePip && (
+        <div className="relative z-10 flex flex-col items-center gap-3">
+          {callState === 'connected' ? (
             <button
               type="button"
-              onClick={onEndCall}
-              className="w-11 h-11 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] flex items-center justify-center text-white transition-transform active:scale-95 cursor-pointer shadow-lg shrink-0"
-              aria-label="End call"
+              onClick={onSwitchToVideo}
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/15 text-[13px] font-medium text-white cursor-pointer transition-all active:scale-95"
             >
-              <ModernEndCallIcon className="w-5 h-5" />
+              <ModernVideoIcon className="w-4 h-4" />
+              <span>Switch to Video Call</span>
             </button>
-            <span className="text-[11px] font-medium text-white/75 leading-none">
-              End
-            </span>
+          ) : (
+            <div className="h-10" />
+          )}
+
+          <div className="w-full flex items-center justify-around py-3 px-4 rounded-[28px] bg-white/12 backdrop-blur-xl border border-white/15 shadow-2xl">
+            <CallControlButton
+              compact
+              icon={isMuted ? ModernMicOffIcon : ModernMicIcon}
+              label={isMuted ? 'Unmute' : 'Mute'}
+              active={isMuted}
+              onClick={onToggleMute}
+            />
+            <CallControlButton
+              compact
+              icon={isSpeaker ? ModernSpeakerIcon : ModernSpeakerOffIcon}
+              label="Speaker"
+              active={isSpeaker}
+              onClick={onToggleSpeaker}
+            />
+            <div className="flex flex-col items-center gap-1.5">
+              <button
+                type="button"
+                onClick={onEndCall}
+                className="w-11 h-11 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] flex items-center justify-center text-white transition-transform active:scale-95 cursor-pointer shadow-lg shrink-0"
+                aria-label="End call"
+              >
+                <ModernEndCallIcon className="w-5 h-5" />
+              </button>
+              <span className="text-[11px] font-medium text-white/75 leading-none">
+                End
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

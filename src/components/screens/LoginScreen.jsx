@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ShieldCheckIcon } from '@heroicons/react/24/solid';
 import {
   ModernArrowRightIcon,
@@ -10,6 +10,21 @@ import BrandLogo from '../common/BrandLogo';
 export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
   const digits = phone.replace(/\D/g, '');
   const isPhoneValid = digits.length === 10;
+  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => {
+      setIsKeyboardOpen(
+        vv.height < window.screen.height * 0.72 ||
+          window.innerHeight - vv.height > 100
+      );
+    };
+    onResize();
+    vv.addEventListener('resize', onResize);
+    return () => vv.removeEventListener('resize', onResize);
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -21,7 +36,13 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
   return (
     <div className="flex-1 flex flex-col bg-white overflow-y-auto">
       {/* Top Warm Illustrated Home-to-Hostel Hero */}
-      <div className="relative flex-1 min-h-[130px] max-h-[48dvh] sm:max-h-none sm:flex-none sm:h-[51%] sm:min-h-[330px] w-full bg-white overflow-hidden">
+      <div
+        className={`relative w-full bg-white overflow-hidden transition-[height] duration-200 ${
+          isKeyboardOpen
+            ? 'h-[104px] min-h-[104px] shrink-0'
+            : 'flex-1 min-h-[130px] max-h-[48dvh] sm:max-h-none sm:flex-none sm:h-[51%] sm:min-h-[330px]'
+        }`}
+      >
         <img
           src="/images/login-hero.jpg"
           alt="Parents at home connecting on a video call with their child at the hostel"
@@ -74,6 +95,16 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
             onChange={(e) =>
               onPhoneChange(e.target.value.replace(/\D/g, '').slice(0, 10))
             }
+            onFocus={(e) => {
+              setIsKeyboardOpen(true);
+              setTimeout(() => {
+                e.target
+                  .closest('form')
+                  ?.querySelector('button[type="submit"]')
+                  ?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+              }, 180);
+            }}
+            onBlur={() => setTimeout(() => setIsKeyboardOpen(false), 120)}
             placeholder="Enter 10-digit number"
             className="flex-1 bg-transparent pl-3 text-[16px] font-normal text-[#181411] placeholder:text-[#9E9E9E] focus:outline-none tracking-[0.01em]"
             style={{ fontVariantNumeric: 'tabular-nums' }}
@@ -92,12 +123,12 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
           <ModernArrowRightIcon className="w-[18px] h-[18px]" />
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-auto pt-5">
-          <ShieldCheckIcon
-            className="w-4 h-4 text-[#8D432E]"
-          />
-          <span>Secured with one-time verification</span>
-        </div>
+        {!isKeyboardOpen && (
+          <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-auto pt-5">
+            <ShieldCheckIcon className="w-4 h-4 text-[#8D432E]" />
+            <span>Secured with one-time verification</span>
+          </div>
+        )}
       </form>
     </div>
   );

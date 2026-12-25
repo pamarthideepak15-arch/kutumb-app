@@ -56,9 +56,17 @@ export default function App() {
     showToast,
   });
 
+  const [isNativePip, setIsNativePip] = useState(false);
+
   useEffect(() => {
     window.KutumbNative?.setCallActive?.(call.callState !== 'idle');
   }, [call.callState]);
+
+  useEffect(() => {
+    const onPipChange = (e) => setIsNativePip(Boolean(e.detail));
+    window.addEventListener('kutumb-pip-change', onPipChange);
+    return () => window.removeEventListener('kutumb-pip-change', onPipChange);
+  }, []);
 
   const handleLoginSuccess = () => {
     saveAuthSession({ isAuthenticated: true, phone });
@@ -209,6 +217,7 @@ export default function App() {
             onSwitchToVideo={call.switchToVideo}
             onMinimize={call.minimizeCall}
             onEndCall={call.endCall}
+            isNativePip={isNativePip}
           />
         )}
 
@@ -228,6 +237,7 @@ export default function App() {
             onSwitchToVoice={call.switchToVoice}
             onMinimize={call.minimizeCall}
             onEndCall={call.endCall}
+            isNativePip={isNativePip}
           />
         )}
       </div>

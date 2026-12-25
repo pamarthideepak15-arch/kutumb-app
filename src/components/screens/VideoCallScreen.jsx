@@ -31,10 +31,12 @@ export default function VideoCallScreen({
   onSwitchToVoice,
   onMinimize,
   onEndCall,
+  isNativePip = false,
 }) {
   const mainVideoRef = useRef(null);
   const pipVideoRef = useRef(null);
   const containerRef = useRef(null);
+  const pipRef = useRef(null);
 
   // Swap between Remote Kiosk (default main) and Self-View
   const [isSelfMain, setIsSelfMain] = useState(false);
@@ -48,6 +50,8 @@ export default function VideoCallScreen({
     startY: 0,
     origX: 0,
     origY: 0,
+    latestX: 0,
+    latestY: 0,
   });
 
   const hasLiveVideo =
@@ -64,16 +68,16 @@ export default function VideoCallScreen({
   }, [localStream, isCameraOff, isSelfMain]);
 
   const handlePipPointerDown = (e) => {
-    // Ignore clicks on the flip-camera micro-button
     if (e.target.closest('button')) return;
 
     const container = containerRef.current;
-    if (!container) return;
+    const pipEl = pipRef.current;
+    if (!container || !pipEl) return;
 
-    const rect = container.getBoundingClientRect();
-    const elRect = e.currentTarget.getBoundingClientRect();
-    const currentX = pipPos ? pipPos.x : elRect.left - rect.left;
-    const currentY = pipPos ? pipPos.y : elRect.top - rect.top;
+    const currentX = pipEl.offsetLeft;
+    const currentY = pipEl.offsetTop;
+    pipEl.style.transition = 'none';
+    pipEl.style.willChange = 'transform';
 
     dragRef.current = {
       dragging: true,
@@ -82,13 +86,15 @@ export default function VideoCallScreen({
       startY: e.clientY,
       origX: currentX,
       origY: currentY,
+      latestX: currentX,
+      latestY: currentY,
     };
 
-    e.currentTarget.setPointerCapture(e.pointerId);
+    pipEl.setPointerCapture(e.pointerId);
   };
 
   const handlePipPointerMove = (e) => {
-    if (!dragRef.current.dragging || !containerRef.current) return;
+    if (!dragRef.current.dragging || !containerRef.current || !pipRef.current) return;
 
     const dx = e.clientX - dragRef.current.startX;
     const dy = e.clientY - dragRef.current.startY;
@@ -110,29 +116,33 @@ export default function VideoCallScreen({
       Math.min(containerH - pipH - 110, dragRef.current.origY + dy)
     );
 
-    setPipPos({ x: nextX, y: nextY });
+    dragRef.current.latestX = nextX;
+    dragRef.current.latestY = nextY;
+    pipRef.current.style.transform = `translate3d(${nextX - dragRef.current.origX}px, ${nextY - dragRef.current.origY}px, 0)`;
   };
 
   const handlePipPointerUp = (e) => {
     if (!dragRef.current.dragging) return;
     const wasTap = !dragRef.current.moved;
+    const { latestX, latestY } = dragRef.current;
     dragRef.current.dragging = false;
 
+    const pipEl = pipRef.current;
     try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+      pipEl?.releasePointerCapture(e.pointerId);
     } catch {
       // ignore
     }
 
+    if (pipEl) {
+      pipEl.style.transform = '';
+      pipEl.style.willChange = 'auto';
+    }
+
     if (wasTap) {
       setIsSelfMain((prev) => !prev);
-    } else if (pipPos && containerRef.current) {
-      // Snap cleanly to nearest left/right edge
-      const containerW = containerRef.current.clientWidth;
-      const pipW = 96;
-      const snapX =
-        pipPos.x + pipW / 2 < containerW / 2 ? 16 : containerW - pipW - 16;
-      setPipPos((prev) => (prev ? { x: snapX, y: prev.y } : null));
+    } else {
+      setPipPos({ x: latestX, y: latestY });
     }
   };
 
@@ -265,84 +275,87 @@ export default function VideoCallScreen({
       </div>
 
       {/* Draggable & Tap-to-Swap PiP Window */}
-      <div
-        onPointerDown={handlePipPointerDown}
-        onPointerMove={handlePipPointerMove}
-        onPointerUp={handlePipPointerUp}
-        title="Tap to swap · Drag to move"
-        className="absolute z-20 w-[96px] h-[136px] rounded-[18px] overflow-hidden shadow-2xl cursor-grab active:cursor-grabbing touch-none"
-        style={{
-          top: pipPos ? pipPos.y : 112,
-          left: pipPos ? pipPos.x : undefined,
-          right: pipPos ? undefined : 20,
-          border: '1.5px solid rgba(255,255,255,0.28)',
-        }}
-      >
-        {isSelfMain ? renderRemoteStage(true) : renderSelfStage(true)}
-
-        <button
-          type="button"
-          onClick={onFlipCamera}
-          className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-xs flex items-center justify-center text-white cursor-pointer transition-colors"
-          aria-label="Flip camera"
-          title="Flip camera"
+      {!isNativePip && (
+        <div
+          ref={pipRef}
+          onPointerDown={handlePipPointerDown}
+          onPointerMove={handlePipPointerMove}
+          onPointerUp={handlePipPointerUp}
+          onPointerCancel={handlePipPointerUp}
+          title="Tap to swap · Drag to move"
+          className="absolute z-20 w-[96px] h-[136px] rounded-[18px] overflow-hidden shadow-2xl cursor-grab active:cursor-grabbing touch-none select-none"
+          style={{
+            top: pipPos ? pipPos.y : 112,
+            left: pipPos ? pipPos.x : undefined,
+            right: pipPos ? undefined : 20,
+            border: '1.5px solid rgba(255,255,255,0.28)',
+          }}
         >
-          <ModernFlipCameraIcon className="w-3.5 h-3.5" />
-        </button>
-      </div>
+          {isSelfMain ? renderRemoteStage(true) : renderSelfStage(true)}
+        </div>
+      )}
 
       {/* Bottom Thumb-Reach Zone: Exact Same Height & Dock Alignment as AudioCallScreen */}
-      <div className="relative z-10 px-5 pb-8 flex flex-col items-center gap-3">
-        {callState === 'connected' ? (
-          <button
-            type="button"
-            onClick={onSwitchToVoice}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/15 text-[13px] font-medium text-white cursor-pointer transition-all active:scale-95"
-          >
-            <ModernPhoneIcon className="w-4 h-4" />
-            <span>Switch to Voice Call</span>
-          </button>
-        ) : (
-          <div className="h-10" />
-        )}
-
-        <div className="w-full flex items-center justify-around py-3 px-4 rounded-[28px] bg-white/12 backdrop-blur-xl border border-white/15 shadow-2xl">
-          <CallControlButton
-            compact
-            icon={isMuted ? ModernMicOffIcon : ModernMicIcon}
-            label="Mute"
-            active={isMuted}
-            onClick={onToggleMute}
-          />
-          <CallControlButton
-            compact
-            icon={isCameraOff ? ModernVideoOffIcon : ModernVideoIcon}
-            label="Camera"
-            active={isCameraOff}
-            onClick={onToggleCamera}
-          />
-          <CallControlButton
-            compact
-            icon={isSpeaker ? ModernSpeakerIcon : ModernSpeakerOffIcon}
-            label="Speaker"
-            active={isSpeaker}
-            onClick={onToggleSpeaker}
-          />
-          <div className="flex flex-col items-center gap-1.5">
+      {!isNativePip && (
+        <div className="relative z-10 px-5 pb-8 flex flex-col items-center gap-3">
+          {callState === 'connected' ? (
             <button
               type="button"
-              onClick={onEndCall}
-              className="w-11 h-11 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] flex items-center justify-center text-white cursor-pointer shrink-0 shadow-lg transition-transform active:scale-95"
-              aria-label="End call"
+              onClick={onSwitchToVoice}
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/15 text-[13px] font-medium text-white cursor-pointer transition-all active:scale-95"
             >
-              <ModernEndCallIcon className="w-5 h-5" />
+              <ModernPhoneIcon className="w-4 h-4" />
+              <span>Switch to Voice Call</span>
             </button>
-            <span className="text-[11px] font-medium text-white/75 leading-none">
-              End
-            </span>
+          ) : (
+            <div className="h-10" />
+          )}
+
+          <div className="w-full flex items-center justify-around py-3 px-3 rounded-[28px] bg-white/12 backdrop-blur-xl border border-white/15 shadow-2xl">
+            <CallControlButton
+              compact
+              icon={isMuted ? ModernMicOffIcon : ModernMicIcon}
+              label="Mute"
+              active={isMuted}
+              onClick={onToggleMute}
+            />
+            <CallControlButton
+              compact
+              icon={isCameraOff ? ModernVideoOffIcon : ModernVideoIcon}
+              label="Camera"
+              active={isCameraOff}
+              onClick={onToggleCamera}
+            />
+            <CallControlButton
+              compact
+              icon={ModernFlipCameraIcon}
+              label="Flip"
+              active={!isFrontCamera}
+              onClick={onFlipCamera}
+            />
+            <CallControlButton
+              compact
+              icon={isSpeaker ? ModernSpeakerIcon : ModernSpeakerOffIcon}
+              label="Speaker"
+              active={isSpeaker}
+              onClick={onToggleSpeaker}
+            />
+            <div className="flex flex-col items-center gap-1.5">
+              <button
+                type="button"
+                onClick={onEndCall}
+                className="w-11 h-11 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] flex items-center justify-center text-white cursor-pointer shrink-0 shadow-lg transition-transform active:scale-95"
+                aria-label="End call"
+              >
+                <ModernEndCallIcon className="w-5 h-5" />
+              </button>
+              <span className="text-[11px] font-medium text-white/75 leading-none">
+                End
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -13,6 +13,21 @@ export default function OtpScreen({
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [resendTimer, setResendTimer] = useState(29);
   const otpRefs = useRef([]);
+  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => {
+      setIsKeyboardOpen(
+        vv.height < window.screen.height * 0.72 ||
+          window.innerHeight - vv.height > 100
+      );
+    };
+    onResize();
+    vv.addEventListener('resize', onResize);
+    return () => vv.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     otpRefs.current[0]?.focus();
@@ -66,7 +81,13 @@ export default function OtpScreen({
   return (
     <div className="flex-1 flex flex-col bg-white overflow-y-auto">
       {/* Same Top Illustrated Hero */}
-      <div className="relative flex-1 min-h-[130px] max-h-[48dvh] sm:max-h-none sm:flex-none sm:h-[51%] sm:min-h-[330px] w-full bg-white overflow-hidden">
+      <div
+        className={`relative w-full bg-white overflow-hidden transition-[height] duration-200 ${
+          isKeyboardOpen
+            ? 'h-[104px] min-h-[104px] shrink-0'
+            : 'flex-1 min-h-[130px] max-h-[48dvh] sm:max-h-none sm:flex-none sm:h-[51%] sm:min-h-[330px]'
+        }`}
+      >
         <img
           src="/images/login-hero.jpg"
           alt="Parents at home connecting on a video call with their child at the hostel"
@@ -115,6 +136,16 @@ export default function OtpScreen({
               value={digit}
               onChange={(e) => handleOtpChange(i, e.target.value)}
               onKeyDown={(e) => handleOtpKeyDown(i, e)}
+              onFocus={(e) => {
+                setIsKeyboardOpen(true);
+                setTimeout(() => {
+                  e.target
+                    .closest('form')
+                    ?.querySelector('button[type="submit"]')
+                    ?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+                }, 180);
+              }}
+              onBlur={() => setTimeout(() => setIsKeyboardOpen(false), 120)}
               className={`h-[50px] text-center text-[20px] font-semibold rounded-[16px] border bg-white transition-all focus:outline-none focus:border-[#8D432E] focus:ring-2 focus:ring-[#8D432E]/15 ${
                 digit ? 'border-[#A3A3A3] text-[#181411]' : 'border-[#D4D4D4] text-[#181411]'
               }`}
@@ -170,12 +201,12 @@ export default function OtpScreen({
           Verify &amp; Continue
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-auto pt-5">
-          <ShieldCheckIcon
-            className="w-4 h-4 text-[#8D432E]"
-          />
-          <span>Secured with one-time verification</span>
-        </div>
+        {!isKeyboardOpen && (
+          <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-auto pt-5">
+            <ShieldCheckIcon className="w-4 h-4 text-[#8D432E]" />
+            <span>Secured with one-time verification</span>
+          </div>
+        )}
       </form>
     </div>
   );

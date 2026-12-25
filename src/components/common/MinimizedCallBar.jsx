@@ -75,12 +75,8 @@ export default function MinimizedCallBar({
       setPos((prev) => {
         if (!prev) return null;
         const clamped = clampPosition(prev.x, prev.y, parentW, parentH, elW, elH);
-        const snapX =
-          clamped.x + elW / 2 < parentW / 2
-            ? 12
-            : Math.max(12, parentW - elW - 12);
-        if (prev.x === snapX && prev.y === clamped.y) return prev;
-        return { x: snapX, y: clamped.y };
+        if (prev.x === clamped.x && prev.y === clamped.y) return prev;
+        return clamped;
       });
     };
 
@@ -179,11 +175,7 @@ export default function MinimizedCallBar({
       const elW = el.offsetWidth;
       const elH = el.offsetHeight;
       const clamped = clampPosition(latestX, latestY, parentW, parentH, elW, elH);
-      const snapX =
-        clamped.x + elW / 2 < parentW / 2
-          ? 12
-          : Math.max(12, parentW - elW - 12);
-      setPos({ x: snapX, y: clamped.y });
+      setPos(clamped);
     }
   };
 

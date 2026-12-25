@@ -1,6 +1,7 @@
 package com.kutumb.hostelapp;
 
 import android.app.PictureInPictureParams;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Rational;
@@ -34,6 +35,18 @@ public class MainActivity extends BridgeActivity {
                 .setAspectRatio(new Rational(9, 16))
                 .build();
             enterPictureInPictureMode(params);
+        }
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, Configuration newConfig) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            final String js = "window.dispatchEvent(new CustomEvent('kutumb-pip-change', { detail: "
+                + isInPictureInPictureMode + " }));";
+            getBridge().getWebView().post(() ->
+                getBridge().getWebView().evaluateJavascript(js, null)
+            );
         }
     }
 }
