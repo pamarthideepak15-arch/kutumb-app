@@ -56,6 +56,10 @@ export default function App() {
     showToast,
   });
 
+  useEffect(() => {
+    window.KutumbNative?.setCallActive?.(call.callState !== 'idle');
+  }, [call.callState]);
+
   const handleLoginSuccess = () => {
     saveAuthSession({ isAuthenticated: true, phone });
     setScreen('home');

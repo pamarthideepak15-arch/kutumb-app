@@ -87,6 +87,8 @@ export default function MinimizedCallBar({
     // offsetLeft / offsetTop are exact coordinates inside offsetParent (ignoring parent borders)
     const currentX = el.offsetLeft;
     const currentY = el.offsetTop;
+    el.style.transition = 'none';
+    el.style.willChange = 'transform';
 
     dragRef.current = {
       dragging: true,
@@ -126,7 +128,11 @@ export default function MinimizedCallBar({
 
     dragRef.current.latestX = clamped.x;
     dragRef.current.latestY = clamped.y;
-    setPos(clamped);
+
+    // GPU-accelerated transform during drag (no React re-render per frame)
+    const tx = clamped.x - dragRef.current.origX;
+    const ty = clamped.y - dragRef.current.origY;
+    el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
   };
 
   const handlePointerUp = (e) => {
@@ -141,6 +147,13 @@ export default function MinimizedCallBar({
       el?.releasePointerCapture(e.pointerId);
     } catch {
       // ignore
+    }
+
+    if (el) {
+      el.style.transform = '';
+      el.style.willChange = 'auto';
+      el.style.transition =
+        'left 220ms cubic-bezier(0.22, 1, 0.36, 1), top 220ms cubic-bezier(0.22, 1, 0.36, 1)';
     }
 
     if (wasTap) {

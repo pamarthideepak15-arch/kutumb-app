@@ -9,7 +9,7 @@ import { HEADER_GRADIENT_STYLE } from './StatusBar';
 export default function AppHeader({ onLogout }) {
   return (
     <header
-      className="relative px-5 pt-3.5 sm:pt-2 pb-3.5 rounded-b-[20px] border-b border-[#E8DDD2] shrink-0 overflow-hidden"
+      className="relative px-5 pt-[max(14px,env(safe-area-inset-top))] sm:pt-2 pb-3.5 rounded-b-[20px] border-b border-[#E8DDD2] shrink-0 overflow-hidden"
       style={HEADER_GRADIENT_STYLE}
     >
       <div className="relative z-10 flex items-center justify-between gap-3">
