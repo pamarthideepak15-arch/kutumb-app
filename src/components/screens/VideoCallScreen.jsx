@@ -151,7 +151,7 @@ export default function VideoCallScreen({
       className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden"
       style={{
         background:
-          'radial-gradient(circle at 50% 42%, #3D1810 0%, #240F0A 55%, #160B08 100%)',
+          'radial-gradient(circle at 50% 42%, #0F4233 0%, #0B2E24 55%, #061712 100%)',
       }}
     >
       {!isMini && callState === 'calling' && <CallWallpaperPattern />}
@@ -229,7 +229,7 @@ export default function VideoCallScreen({
   return (
     <div
       ref={containerRef}
-      className="relative flex-1 flex flex-col justify-between bg-[#160B08] text-white overflow-hidden select-none"
+      className="relative flex-1 flex flex-col justify-between bg-[#061712] text-white overflow-hidden select-none"
     >
       {/* Main Full-Screen Video Stage (Remote by default, or Self when tapped) */}
       <div className="absolute inset-0">

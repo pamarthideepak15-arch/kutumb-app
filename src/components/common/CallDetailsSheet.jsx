@@ -36,12 +36,12 @@ export default function CallDetailsSheet({
     ? '#FDECEC'
     : isIncoming
       ? '#E7F5EC'
-      : '#FAE5DF';
+      : '#D6F5EA';
   const badgeColor = isMissed
     ? COLORS.danger
     : isIncoming
       ? COLORS.online
-      : '#A04029';
+      : '#00AB81';
   const titleLabel = isMissed
     ? `Missed ${isVideo ? 'video' : 'voice'}`
     : `${isIncoming ? 'Incoming' : 'Outgoing'} ${isVideo ? 'video' : 'voice'}`;
@@ -64,7 +64,7 @@ export default function CallDetailsSheet({
       aria-labelledby="call-details-title"
     >
       <div
-        className="w-full bg-white rounded-t-[24px] px-5 pt-3 pb-[max(24px,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#F2C9BE]"
+        className="w-full bg-white rounded-t-[24px] px-5 pt-3 pb-[max(24px,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#A7E8D2]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drag handle */}
@@ -108,7 +108,7 @@ export default function CallDetailsSheet({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-[10px] bg-[#FDF4F1] hover:bg-[#FAE5DF] flex items-center justify-center text-[#A04029] cursor-pointer shrink-0 transition-colors"
+            className="w-8 h-8 rounded-[10px] bg-[#EDFBF6] hover:bg-[#D6F5EA] flex items-center justify-center text-[#00AB81] cursor-pointer shrink-0 transition-colors"
             aria-label="Close call details"
           >
             <ModernCloseIcon className="w-4 h-4" />
@@ -116,7 +116,7 @@ export default function CallDetailsSheet({
         </div>
 
         {/* Call attempts list */}
-        <div className="mt-4 max-h-[180px] overflow-y-auto rounded-[14px] border border-[#F2C9BE] bg-[#FDF4F1]/55 divide-y divide-[#FAE5DF]">
+        <div className="mt-4 max-h-[180px] overflow-y-auto rounded-[14px] border border-[#A7E8D2] bg-[#EDFBF6]/55 divide-y divide-[#D6F5EA]">
           {items.map((item) => (
             <div
               key={item.id}
@@ -130,7 +130,7 @@ export default function CallDetailsSheet({
                 </span>
               </div>
               {item.duration ? (
-                <span className="px-2 py-0.5 rounded-[6px] bg-[#FAE5DF] text-[#7A2E1C] text-[11.5px] font-semibold">
+                <span className="px-2 py-0.5 rounded-[6px] bg-[#D6F5EA] text-[#006B50] text-[11.5px] font-semibold">
                   {item.duration}
                 </span>
               ) : (
@@ -147,10 +147,10 @@ export default function CallDetailsSheet({
           <button
             type="button"
             onClick={() => handleCall('video')}
-            className={`h-[44px] rounded-[12px] px-3 flex items-center justify-center gap-2 bg-[#FFF9F7] border border-[#F2C9BE] hover:bg-[#FDF4F1] transition-all active:scale-[0.98] cursor-pointer ${
+            className={`h-[44px] rounded-[12px] px-3 flex items-center justify-center gap-2 bg-[#F5FEFA] border border-[#A7E8D2] hover:bg-[#EDFBF6] transition-all active:scale-[0.98] cursor-pointer ${
               !isStudentOnline ? 'opacity-50' : ''
             }`}
-            style={{ color: '#A04029' }}
+            style={{ color: '#00AB81' }}
           >
             <ModernVideoIcon className="w-4 h-4" />
             <span className="text-[13.5px] font-semibold">Video Call</span>
@@ -162,7 +162,7 @@ export default function CallDetailsSheet({
             className={`h-[44px] rounded-[12px] px-3 flex items-center justify-center gap-2 text-white transition-all active:scale-[0.98] cursor-pointer ${
               !isStudentOnline ? 'opacity-50' : ''
             }`}
-            style={{ backgroundColor: '#A04029' }}
+            style={{ backgroundColor: '#00AB81' }}
           >
             <ModernPhoneIcon className="w-4 h-4" />
             <span className="text-[13.5px] font-semibold">Voice Call</span>

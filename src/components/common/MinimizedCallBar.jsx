@@ -197,7 +197,7 @@ export default function MinimizedCallBar({
         style={{
           ...positionStyle,
           background:
-            'radial-gradient(circle at 50% 42%, #3D1810 0%, #240F0A 60%, #160B08 100%)',
+            'radial-gradient(circle at 50% 42%, #0F4233 0%, #0B2E24 60%, #061712 100%)',
         }}
       >
         <div className="w-full h-full flex flex-col items-center justify-center relative pointer-events-none">
@@ -269,7 +269,7 @@ export default function MinimizedCallBar({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       title="Tap to return · Drag to move"
-      className="absolute z-40 flex items-center gap-3 pl-2.5 pr-2 py-2 rounded-[16px] bg-[#A04029] border border-[#85331F]/70 text-white shadow-[0_10px_28px_rgba(160,64,41,0.35)] cursor-grab active:cursor-grabbing touch-none select-none"
+      className="absolute z-40 flex items-center gap-3 pl-2.5 pr-2 py-2 rounded-[16px] bg-[#00AB81] border border-[#008B68]/70 text-white shadow-[0_10px_28px_rgba(0,171,129,0.35)] cursor-grab active:cursor-grabbing touch-none select-none"
       style={positionStyle}
     >
       <div className="flex items-center gap-2 pointer-events-none">
