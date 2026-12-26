@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ModernArrowDownLeftIcon,
   ModernArrowUpRightIcon,
@@ -17,8 +17,31 @@ export default function CallDetailsSheet({
   onStartCall,
   onOfflineAttempt,
 }) {
+  const listRef = useRef(null);
+  const [scrollThumb, setScrollThumb] = useState({ show: false, top: 0, height: 32 });
+
+  const updateScrollThumb = () => {
+    const el = listRef.current;
+    if (!el) return;
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    if (scrollHeight <= clientHeight + 2) {
+      setScrollThumb({ show: false, top: 0, height: 32 });
+      return;
+    }
+    const trackHeight = clientHeight - 16;
+    const thumbHeight = Math.max(24, Math.round((clientHeight / scrollHeight) * trackHeight));
+    const maxTop = trackHeight - thumbHeight;
+    const ratio = scrollTop / (scrollHeight - clientHeight);
+    setScrollThumb({
+      show: true,
+      top: Math.round(ratio * maxTop),
+      height: thumbHeight,
+    });
+  };
+
   useEffect(() => {
     if (!entry) return;
+    updateScrollThumb();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -115,31 +138,54 @@ export default function CallDetailsSheet({
           </button>
         </div>
 
-        {/* Call attempts list */}
-        <div className="mt-4 max-h-[180px] overflow-y-auto rounded-[14px] border border-[#A7E8D2] bg-[#EDFBF6]/55 divide-y divide-[#D6F5EA]">
-          {items.map((item) => (
-            <div
-              key={item.id}
-              className="flex items-center justify-between px-3.5 py-2.5 text-[13px]"
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              <div className="flex items-center gap-2 text-[#181411] font-medium">
-                <ModernClockIcon className="w-3.5 h-3.5 text-[#8C8C8C]" />
-                <span>
-                  {item.dateGroup}, {item.time}
-                </span>
+        {/* Call attempts list with custom app-themed scrollbar */}
+        <div className="relative mt-4 rounded-[14px] border border-[#A7E8D2] bg-[#EDFBF6]/55 overflow-hidden">
+          <div
+            ref={listRef}
+            onScroll={updateScrollThumb}
+            className={`max-h-[180px] overflow-y-auto no-scrollbar divide-y divide-[#D6F5EA] ${
+              scrollThumb.show ? 'pr-3' : ''
+            }`}
+          >
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between px-3.5 py-2.5 text-[13px]"
+                style={{ fontVariantNumeric: 'tabular-nums' }}
+              >
+                <div className="flex items-center gap-2 text-[#181411] font-medium">
+                  <ModernClockIcon className="w-3.5 h-3.5 text-[#8C8C8C]" />
+                  <span>
+                    {item.dateGroup}, {item.time}
+                  </span>
+                </div>
+                {item.duration ? (
+                  <span className="px-2 py-0.5 rounded-[6px] bg-[#D6F5EA] text-[#006B50] text-[11.5px] font-semibold">
+                    {item.duration}
+                  </span>
+                ) : (
+                  <span className="text-[12px] font-medium text-[#C62828]">
+                    Not answered
+                  </span>
+                )}
               </div>
-              {item.duration ? (
-                <span className="px-2 py-0.5 rounded-[6px] bg-[#D6F5EA] text-[#006B50] text-[11.5px] font-semibold">
-                  {item.duration}
-                </span>
-              ) : (
-                <span className="text-[12px] font-medium text-[#C62828]">
-                  Not answered
-                </span>
-              )}
+            ))}
+          </div>
+
+          {scrollThumb.show && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-2 bottom-2 right-1.5 w-1 rounded-full bg-[#D6F5EA]"
+            >
+              <div
+                className="w-full rounded-full bg-[#00AB81] transition-[top] duration-75"
+                style={{
+                  height: scrollThumb.height,
+                  transform: `translateY(${scrollThumb.top}px)`,
+                }}
+              />
             </div>
-          ))}
+          )}
         </div>
 
         {/* Call Back Actions */}
