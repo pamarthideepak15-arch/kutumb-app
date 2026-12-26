@@ -1,6 +1,6 @@
 const KEYS = {
   AUTH: 'hostel_call_auth_v1',
-  LOGS: 'hostel_call_logs_v1',
+  LOGS: 'hostel_call_logs_v2',
   RING_BANNER: 'hostel_call_ring_banner_v1',
 };
 
