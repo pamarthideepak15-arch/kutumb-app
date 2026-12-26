@@ -45,13 +45,13 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#181411] leading-tight">
           Parent sign in
         </h1>
-        <p className="text-[14.5px] font-normal text-[#665C54] mt-1.5">
+        <p className="text-[14.5px] font-normal text-[#525252] mt-1">
           Enter your hostel-registered number.
         </p>
 
         <label
           htmlFor="parent-phone-input"
-          className="block text-[13.5px] font-medium text-[#181411] mt-5 mb-2"
+          className="block text-[13.5px] font-medium text-[#181411] mt-4 mb-1.5"
         >
           Mobile number
         </label>
@@ -91,7 +91,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
         <button
           type="submit"
           disabled={!isPhoneValid}
-          className="w-full h-[50px] mt-5 rounded-[16px] text-[15.5px] font-medium flex items-center justify-center gap-2 text-white transition-all active:scale-[0.99] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
+          className="w-full h-[50px] mt-4 rounded-[16px] text-[15.5px] font-medium flex items-center justify-center gap-2 text-white transition-all active:scale-[0.99] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
           style={{
             backgroundColor: COLORS.brandPrimary,
           }}
@@ -100,7 +100,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
           <ModernArrowRightIcon className="w-[18px] h-[18px]" />
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-4">
+        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#525252] mt-3.5">
           <ShieldCheckIcon className="w-4 h-4 text-[#00AB81]" />
           <span>Secured with one-time verification</span>
         </div>

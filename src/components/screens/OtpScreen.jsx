@@ -90,7 +90,7 @@ export default function OtpScreen({
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#181411] leading-tight">
           Enter verification code
         </h1>
-        <p className="text-[14.5px] font-normal text-[#665C54] mt-1.5 whitespace-nowrap">
+        <p className="text-[14.5px] font-normal text-[#525252] mt-1 whitespace-nowrap">
           6-digit code sent to{' '}
           <span
             className="font-medium text-[#181411]"
@@ -101,7 +101,7 @@ export default function OtpScreen({
         </p>
 
         {/* 6-digit OTP Inputs (Matching 50px Height & 16px Radius) */}
-        <div className="grid grid-cols-6 gap-2 mt-5" onPaste={handleOtpPaste}>
+        <div className="grid grid-cols-6 gap-2 mt-4" onPaste={handleOtpPaste}>
           {otp.map((digit, i) => (
             <input
               key={i}
@@ -132,8 +132,8 @@ export default function OtpScreen({
         </div>
 
         {/* Resend & Change Number Row Above CTA */}
-        <div className="flex items-center justify-between mt-3.5 text-[13px]">
-          <span className="text-[#665C54]">
+        <div className="flex items-center justify-between mt-3 text-[13px]">
+          <span className="text-[#525252]">
             {resendTimer > 0 ? (
               <>
                 Resend in{' '}
@@ -160,7 +160,7 @@ export default function OtpScreen({
           <button
             type="button"
             onClick={onBack}
-            className="font-medium text-[#665C54] hover:text-[#181411] cursor-pointer focus-visible:outline-none focus-visible:underline"
+            className="font-medium text-[#525252] hover:text-[#181411] cursor-pointer focus-visible:outline-none focus-visible:underline"
           >
             Change number
           </button>
@@ -168,7 +168,7 @@ export default function OtpScreen({
 
         <button
           type="submit"
-          className="w-full h-[50px] mt-5 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
+          className="w-full h-[50px] mt-4 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
           style={{
             backgroundColor: isOtpComplete
               ? COLORS.brandPrimary
@@ -178,7 +178,7 @@ export default function OtpScreen({
           Verify &amp; Continue
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#665C54] mt-4">
+        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#525252] mt-3.5">
           <ShieldCheckIcon className="w-4 h-4 text-[#00AB81]" />
           <span>Secured with one-time verification</span>
         </div>
