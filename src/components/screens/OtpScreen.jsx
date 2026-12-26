@@ -87,10 +87,10 @@ export default function OtpScreen({
         onSubmit={handleSubmit}
         className="relative z-10 -mt-12 sm:-mt-14 flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(20px,env(safe-area-inset-bottom))] sm:pb-6"
       >
-        <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#181411] leading-tight">
+        <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-[#181411] leading-tight">
           Enter verification code
         </h1>
-        <p className="text-[14.5px] font-normal text-[#525252] mt-1 whitespace-nowrap">
+        <p className="text-[14.5px] font-normal text-[#525252] mt-1.5 whitespace-nowrap">
           6-digit code sent to{' '}
           <span
             className="font-medium text-[#181411]"
@@ -101,7 +101,7 @@ export default function OtpScreen({
         </p>
 
         {/* 6-digit OTP Inputs (Matching 50px Height & 16px Radius) */}
-        <div className="grid grid-cols-6 gap-2 mt-4" onPaste={handleOtpPaste}>
+        <div className="grid grid-cols-6 gap-2 mt-5" onPaste={handleOtpPaste}>
           {otp.map((digit, i) => (
             <input
               key={i}
@@ -132,7 +132,7 @@ export default function OtpScreen({
         </div>
 
         {/* Resend & Change Number Row Above CTA */}
-        <div className="flex items-center justify-between mt-3 text-[13px]">
+        <div className="flex items-center justify-between mt-3.5 text-[13px]">
           <span className="text-[#525252]">
             {resendTimer > 0 ? (
               <>
@@ -178,7 +178,7 @@ export default function OtpScreen({
           Verify &amp; Continue
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#525252] mt-3.5">
+        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#525252] mt-4">
           <ShieldCheckIcon className="w-4 h-4 text-[#00AB81]" />
           <span>Secured with one-time verification</span>
         </div>
