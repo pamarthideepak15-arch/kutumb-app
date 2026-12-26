@@ -2,8 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ModernArrowDownLeftIcon,
   ModernArrowUpRightIcon,
-  ModernClockIcon,
-  ModernCloseIcon,
   ModernPhoneIcon,
   ModernVideoIcon,
 } from '../call/CallIcons';
@@ -18,7 +16,11 @@ export default function CallDetailsSheet({
   onOfflineAttempt,
 }) {
   const listRef = useRef(null);
-  const [scrollThumb, setScrollThumb] = useState({ show: false, top: 0, height: 32 });
+  const [scrollThumb, setScrollThumb] = useState({
+    show: false,
+    top: 0,
+    height: 32,
+  });
 
   const updateScrollThumb = () => {
     const el = listRef.current;
@@ -29,7 +31,10 @@ export default function CallDetailsSheet({
       return;
     }
     const trackHeight = clientHeight - 16;
-    const thumbHeight = Math.max(24, Math.round((clientHeight / scrollHeight) * trackHeight));
+    const thumbHeight = Math.max(
+      24,
+      Math.round((clientHeight / scrollHeight) * trackHeight)
+    );
     const maxTop = trackHeight - thumbHeight;
     const ratio = scrollTop / (scrollHeight - clientHeight);
     setScrollThumb({
@@ -52,22 +57,6 @@ export default function CallDetailsSheet({
   if (!entry) return null;
 
   const items = entry.items && entry.items.length > 0 ? entry.items : [entry];
-  const isMissed = entry.status === 'cancelled';
-  const isVideo = entry.type === 'video';
-  const isIncoming = entry.direction === 'incoming';
-  const badgeBg = isMissed
-    ? '#FDECEC'
-    : isIncoming
-      ? '#E7F5EC'
-      : '#D6F5EA';
-  const badgeColor = isMissed
-    ? COLORS.danger
-    : isIncoming
-      ? COLORS.online
-      : '#00AB81';
-  const titleLabel = isMissed
-    ? `Missed ${isVideo ? 'video' : 'voice'}`
-    : `${isIncoming ? 'Incoming' : 'Outgoing'} ${isVideo ? 'video' : 'voice'}`;
 
   const handleCall = (type) => {
     if (!isStudentOnline) {
@@ -80,96 +69,118 @@ export default function CallDetailsSheet({
 
   return (
     <div
-      className="absolute inset-0 z-50 flex items-end justify-center bg-[#181411]/40 backdrop-blur-[2px]"
+      className="absolute inset-0 z-50 flex items-end justify-center bg-[#181411]/40"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="call-details-title"
     >
       <div
-        className="w-full bg-white rounded-t-[24px] px-5 pt-3 pb-[max(24px,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#A7E8D2]"
+        className="w-full bg-white rounded-t-[24px] pt-3 pb-[max(20px,env(safe-area-inset-bottom))] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drag handle */}
-        <div className="w-10 h-1 rounded-full bg-[#E5E5E5] mx-auto mb-3.5" />
+        <div className="w-9 h-1 rounded-full bg-[#D4D4D4] mx-auto mb-4" />
 
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div
-              className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
-              style={{ backgroundColor: badgeBg }}
+        {/* Header: Initials Circle + Name + Quick Call Icons */}
+        <div className="flex items-center justify-between px-5 pb-4 border-b border-[#EFEFEF]">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-full bg-[#D6F5EA] flex items-center justify-center text-[15px] font-semibold text-[#006B50] shrink-0">
+              {STUDENT_PROFILE.initials}
+            </div>
+            <h2
+              id="call-details-title"
+              className="text-[18px] font-semibold text-[#181411] truncate"
             >
-              {isIncoming ? (
-                <ModernArrowDownLeftIcon
-                  className="w-5 h-5"
-                  style={{ color: badgeColor }}
-                />
-              ) : (
-                <ModernArrowUpRightIcon
-                  className="w-5 h-5"
-                  style={{ color: badgeColor }}
-                />
-              )}
-            </div>
-            <div className="min-w-0">
-              <h2
-                id="call-details-title"
-                className="text-[16px] font-semibold truncate"
-                style={{ color: isMissed ? COLORS.danger : COLORS.textPrimary }}
-              >
-                {titleLabel}
-                {items.length > 1 ? ` (${items.length})` : ''}
-              </h2>
-              <p className="text-[12.5px] text-[#665C54] mt-0.5 truncate">
-                {STUDENT_PROFILE.name} · {STUDENT_PROFILE.room} ·{' '}
-                {STUDENT_PROFILE.hostel}
-              </p>
-            </div>
+              {STUDENT_PROFILE.name}
+            </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-8 h-8 rounded-[10px] bg-[#EDFBF6] hover:bg-[#D6F5EA] flex items-center justify-center text-[#00AB81] cursor-pointer shrink-0 transition-colors"
-            aria-label="Close call details"
-          >
-            <ModernCloseIcon className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleCall('voice')}
+              className={`w-10 h-10 rounded-full hover:bg-[#EDFBF6] flex items-center justify-center text-[#00AB81] cursor-pointer transition-colors ${
+                !isStudentOnline ? 'opacity-45' : ''
+              }`}
+              aria-label="Voice call"
+            >
+              <ModernPhoneIcon className="w-[19px] h-[19px]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleCall('video')}
+              className={`w-10 h-10 rounded-full hover:bg-[#EDFBF6] flex items-center justify-center text-[#00AB81] cursor-pointer transition-colors ${
+                !isStudentOnline ? 'opacity-45' : ''
+              }`}
+              aria-label="Video call"
+            >
+              <ModernVideoIcon className="w-[20px] h-[20px]" />
+            </button>
+          </div>
         </div>
 
-        {/* Call attempts list with custom app-themed scrollbar */}
-        <div className="relative mt-4 rounded-[14px] border border-[#A7E8D2] bg-[#EDFBF6]/55 overflow-hidden">
+        {/* Clean Flat Call Attempts List */}
+        <div className="relative">
           <div
             ref={listRef}
             onScroll={updateScrollThumb}
-            className={`max-h-[180px] overflow-y-auto no-scrollbar divide-y divide-[#D6F5EA] ${
+            className={`max-h-[240px] overflow-y-auto no-scrollbar divide-y divide-[#F5F5F5] ${
               scrollThumb.show ? 'pr-3' : ''
             }`}
           >
-            {items.map((item) => (
-              <div
-                key={item.id}
-                className="flex items-center justify-between px-3.5 py-2.5 text-[13px]"
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-              >
-                <div className="flex items-center gap-2 text-[#181411] font-medium">
-                  <ModernClockIcon className="w-3.5 h-3.5 text-[#8C8C8C]" />
-                  <span>
-                    {item.dateGroup}, {item.time}
-                  </span>
+            {items.map((item) => {
+              const isMissed = item.status === 'cancelled';
+              const isVideo = item.type === 'video';
+              const isIncoming = item.direction === 'incoming';
+              const arrowColor = isMissed ? COLORS.danger : COLORS.online;
+              const callTypeLabel = isMissed
+                ? `Missed ${isVideo ? 'video' : 'voice'} call`
+                : `${isIncoming ? 'Incoming' : 'Outgoing'} ${
+                    isVideo ? 'video' : 'voice'
+                  } call`;
+
+              return (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between px-5 py-3.5"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    {isIncoming ? (
+                      <ModernArrowDownLeftIcon
+                        className="w-[18px] h-[18px] shrink-0"
+                        style={{ color: arrowColor }}
+                      />
+                    ) : (
+                      <ModernArrowUpRightIcon
+                        className="w-[18px] h-[18px] shrink-0"
+                        style={{ color: arrowColor }}
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <div className="text-[15px] font-medium text-[#181411] truncate">
+                        {callTypeLabel}
+                      </div>
+                      <div
+                        className="text-[13px] text-[#737373] mt-0.5"
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
+                      >
+                        {item.dateGroup}, {item.time}
+                      </div>
+                    </div>
+                  </div>
+
+                  {item.duration && (
+                    <span
+                      className="text-[13px] text-[#737373] shrink-0 ml-3"
+                      style={{ fontVariantNumeric: 'tabular-nums' }}
+                    >
+                      {item.duration}
+                    </span>
+                  )}
                 </div>
-                {item.duration ? (
-                  <span className="px-2 py-0.5 rounded-[6px] bg-[#D6F5EA] text-[#006B50] text-[11.5px] font-semibold">
-                    {item.duration}
-                  </span>
-                ) : (
-                  <span className="text-[12px] font-medium text-[#C62828]">
-                    Not answered
-                  </span>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {scrollThumb.show && (
@@ -186,33 +197,6 @@ export default function CallDetailsSheet({
               />
             </div>
           )}
-        </div>
-
-        {/* Call Back Actions */}
-        <div className="grid grid-cols-2 gap-2.5 mt-4">
-          <button
-            type="button"
-            onClick={() => handleCall('video')}
-            className={`h-[44px] rounded-[12px] px-3 flex items-center justify-center gap-2 bg-[#F5FEFA] border border-[#A7E8D2] hover:bg-[#EDFBF6] transition-all active:scale-[0.98] cursor-pointer ${
-              !isStudentOnline ? 'opacity-50' : ''
-            }`}
-            style={{ color: '#00AB81' }}
-          >
-            <ModernVideoIcon className="w-4 h-4" />
-            <span className="text-[13.5px] font-semibold">Video Call</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleCall('voice')}
-            className={`h-[44px] rounded-[12px] px-3 flex items-center justify-center gap-2 text-white transition-all active:scale-[0.98] cursor-pointer ${
-              !isStudentOnline ? 'opacity-50' : ''
-            }`}
-            style={{ backgroundColor: '#00AB81' }}
-          >
-            <ModernPhoneIcon className="w-4 h-4" />
-            <span className="text-[13.5px] font-semibold">Voice Call</span>
-          </button>
         </div>
       </div>
     </div>
