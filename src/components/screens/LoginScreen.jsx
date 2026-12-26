@@ -45,7 +45,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
         <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-[#181411] leading-tight">
           Parent sign in
         </h1>
-        <p className="text-[14.5px] font-normal text-[#525252] mt-2">
+        <p className="text-[14.5px] font-normal text-[#525252] mt-1">
           Enter your hostel-registered number.
         </p>
 

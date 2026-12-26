@@ -90,7 +90,7 @@ export default function OtpScreen({
         <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-[#181411] leading-tight">
           Enter verification code
         </h1>
-        <p className="text-[14.5px] font-normal text-[#525252] mt-2 whitespace-nowrap">
+        <p className="text-[14.5px] font-normal text-[#525252] mt-1 whitespace-nowrap">
           6-digit code sent to{' '}
           <span
             className="font-medium text-[#181411]"
