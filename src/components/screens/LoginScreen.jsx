@@ -21,7 +21,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
   return (
     <div className="flex-1 w-full flex flex-col bg-white overflow-y-auto overflow-x-hidden">
       {/* Top Warm Illustrated Home-to-Hostel Hero */}
-      <div className="relative flex-1 min-h-[140px] w-full bg-white overflow-hidden">
+      <div className="relative h-[48dvh] min-h-[120px] max-h-[420px] sm:h-[51%] sm:min-h-[330px] w-full bg-white overflow-hidden shrink-0">
         <img
           src="/images/login-hero.jpg"
           alt="Parents at home connecting on a video call with their child at the hostel"
@@ -40,7 +40,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
       {/* Bottom White Sheet with Curved Top Shape */}
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 -mt-12 sm:-mt-14 shrink-0 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(20px,env(safe-area-inset-bottom))] sm:pb-6"
+        className="relative z-10 -mt-12 sm:-mt-14 flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(20px,env(safe-area-inset-bottom))] sm:pb-6"
       >
         <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#181411] leading-tight">
           Parent sign in
