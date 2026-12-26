@@ -105,8 +105,7 @@ export default function App() {
     <div
       className="min-h-screen w-full flex flex-col items-center justify-center p-0 sm:p-6"
       style={{
-        fontFamily:
-          "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "'Inter', sans-serif",
         backgroundColor: '#FFFFFF',
         WebkitFontSmoothing: 'antialiased',
       }}
