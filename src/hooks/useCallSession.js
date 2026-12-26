@@ -103,12 +103,15 @@ export function useCallSession({ setScreen, onAddCallLog, showToast }) {
       setPreviousTab(currentScreen === 'history' ? 'history' : 'home');
       setScreen(type === 'video' ? 'video-call' : 'audio-call');
 
-      const { stream } = await acquireMediaStream({
+      const { stream, error } = await acquireMediaStream({
         video: type === 'video',
         facingMode: 'user',
       });
       if (stream) {
         attachStream(stream);
+      }
+      if (error && type === 'video') {
+        showToast(error);
       }
     },
     [attachStream, callState, callType, setScreen, showToast]
@@ -137,12 +140,15 @@ export function useCallSession({ setScreen, onAddCallLog, showToast }) {
     setCallSeconds(0);
     setScreen(callType === 'video' ? 'video-call' : 'audio-call');
 
-    const { stream } = await acquireMediaStream({
+    const { stream, error } = await acquireMediaStream({
       video: callType === 'video',
       facingMode: 'user',
     });
     if (stream) {
       attachStream(stream);
+    }
+    if (error && callType === 'video') {
+      showToast(error);
     }
   }, [attachStream, callType, setScreen]);
 
@@ -236,13 +242,16 @@ export function useCallSession({ setScreen, onAddCallLog, showToast }) {
     setScreen('video-call');
     showToast('Switched to video call');
 
-    const { stream } = await acquireMediaStream({
+    const { stream, error } = await acquireMediaStream({
       video: true,
       facingMode: isFrontCamera ? 'user' : 'environment',
     });
     if (stream) {
       setAudioTrackEnabled(stream, !isMuted);
       attachStream(stream);
+    }
+    if (error) {
+      showToast(error);
     }
   }, [attachStream, isFrontCamera, isMuted, setScreen, showToast]);
 
