@@ -37,7 +37,7 @@ export default function IncomingCallScreen({ callType, onAccept, onDecline }) {
       <div className="flex items-center justify-center">
         <div className="relative flex items-center justify-center">
           <span className="absolute w-40 h-40 rounded-full bg-[#22C55E]/20 animate-ping" />
-          <div className="relative w-28 h-28 rounded-full bg-gradient-to-b from-[#332720] to-[#1F1713] border border-white/15 flex items-center justify-center text-[32px] font-semibold text-[#F7F4F0] shadow-2xl">
+          <div className="relative w-28 h-28 rounded-full bg-gradient-to-b from-[#0F4233] to-[#08241B] border border-white/15 flex items-center justify-center text-[32px] font-semibold text-white shadow-2xl">
             {STUDENT_PROFILE.initials}
           </div>
         </div>

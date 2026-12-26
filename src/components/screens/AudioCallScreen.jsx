@@ -67,11 +67,11 @@ export default function AudioCallScreen({
         <div className="relative flex items-center justify-center mb-6">
           {callState === 'calling' && (
             <>
-              <span className="absolute w-40 h-40 rounded-full bg-[#B35D3E]/20 animate-ping" />
-              <span className="absolute w-36 h-36 rounded-full border border-[#B35D3E]/35 animate-pulse" />
+              <span className="absolute w-40 h-40 rounded-full bg-[#00AB81]/20 animate-ping" />
+              <span className="absolute w-36 h-36 rounded-full border border-[#00AB81]/35 animate-pulse" />
             </>
           )}
-          <div className="relative w-28 h-28 rounded-full bg-gradient-to-b from-[#3A2820] to-[#241914] border border-white/15 shadow-2xl flex items-center justify-center text-[32px] font-semibold text-[#F7F4F0]">
+          <div className="relative w-28 h-28 rounded-full bg-gradient-to-b from-[#0F4233] to-[#08241B] border border-white/15 shadow-2xl flex items-center justify-center text-[32px] font-semibold text-white">
             {STUDENT_PROFILE.initials}
           </div>
         </div>

@@ -180,7 +180,7 @@ export default function VideoCallScreen({
   const renderSelfStage = (isMini) => {
     if (isCameraOff) {
       return (
-        <div className="relative w-full h-full bg-[#181411] flex flex-col items-center justify-center overflow-hidden">
+        <div className="relative w-full h-full bg-[#0B2E24] flex flex-col items-center justify-center overflow-hidden">
           {!isMini && <CallWallpaperPattern />}
           <ModernVideoOffIcon
             className={`${isMini ? 'w-5 h-5' : 'w-10 h-10'} relative z-10 text-white/50`}
@@ -207,7 +207,7 @@ export default function VideoCallScreen({
       );
     }
     return (
-      <div className="w-full h-full bg-[#3E322B] flex flex-col items-center justify-center">
+      <div className="w-full h-full bg-[#0F4233] flex flex-col items-center justify-center">
         <span
           className={`${
             isMini ? 'text-[11.5px]' : 'text-[16px]'
