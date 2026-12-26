@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BellAlertIcon } from '@heroicons/react/20/solid';
 import {
   ModernPhoneIcon,
@@ -13,6 +13,7 @@ import { COLORS } from '../../constants/theme';
 import { PARENT_PROFILE, STUDENT_PROFILE } from '../../data/mockData';
 import AppHeader from '../common/AppHeader';
 import BottomNav from '../common/BottomNav';
+import CallDetailsSheet from '../common/CallDetailsSheet';
 
 export default function HomeScreen({
   callLogs,
@@ -25,6 +26,7 @@ export default function HomeScreen({
   onNavigate,
   onLogout,
 }) {
+  const [selectedEntry, setSelectedEntry] = useState(null);
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-white">
@@ -190,21 +192,18 @@ export default function HomeScreen({
                   : '#A04029';
 
               return (
-                <button
+                <div
                   key={log.id}
-                  type="button"
-                  onClick={() => {
-                    if (!isStudentOnline) {
-                      onOfflineAttempt?.();
-                      return;
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedEntry(log)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedEntry(log);
                     }
-                    onStartCall(log.type === 'video' ? 'video' : 'voice');
                   }}
-                  className={`w-full flex items-center justify-between px-4 py-3.5 transition-colors text-left ${
-                    isStudentOnline
-                      ? 'hover:bg-[#FAFAFA] cursor-pointer'
-                      : 'opacity-55 cursor-not-allowed'
-                  }`}
+                  className="w-full flex items-center justify-between px-4 py-3.5 transition-colors text-left hover:bg-[#FAFAFA] cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
                     <span
@@ -248,14 +247,28 @@ export default function HomeScreen({
                       </div>
                     </div>
                   </div>
-                  <span className="w-9 h-9 rounded-[10px] bg-[#FDF4F1] flex items-center justify-center text-[#A04029]">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (!isStudentOnline) {
+                        onOfflineAttempt?.();
+                        return;
+                      }
+                      onStartCall(log.type === 'video' ? 'video' : 'voice');
+                    }}
+                    className={`w-9 h-9 rounded-[10px] bg-[#FDF4F1] hover:bg-[#FAE5DF] flex items-center justify-center text-[#A04029] cursor-pointer transition-colors ${
+                      !isStudentOnline ? 'opacity-45' : ''
+                    }`}
+                    aria-label="Call back"
+                  >
                     {log.type === 'video' ? (
                       <ModernVideoIcon className="w-4 h-4" />
                     ) : (
                       <ModernPhoneIcon className="w-4 h-4" />
                     )}
-                  </span>
-                </button>
+                  </button>
+                </div>
               );
             })}
           </div>
@@ -292,6 +305,14 @@ export default function HomeScreen({
       </main>
 
       <BottomNav active="home" onNavigate={onNavigate} />
+
+      <CallDetailsSheet
+        entry={selectedEntry}
+        isStudentOnline={isStudentOnline}
+        onClose={() => setSelectedEntry(null)}
+        onStartCall={onStartCall}
+        onOfflineAttempt={onOfflineAttempt}
+      />
     </div>
   );
 }

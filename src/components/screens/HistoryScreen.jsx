@@ -10,6 +10,7 @@ import { COLORS } from '../../constants/theme';
 import { groupLogsByDate } from '../../utils/formatters';
 import AppHeader from '../common/AppHeader';
 import BottomNav from '../common/BottomNav';
+import CallDetailsSheet from '../common/CallDetailsSheet';
 
 const FILTER_TABS = [
   { id: 'all', label: 'All' },
@@ -18,14 +19,36 @@ const FILTER_TABS = [
   { id: 'video', label: 'Video' },
 ];
 
+function groupConsecutiveLogs(logs) {
+  const result = [];
+  for (const log of logs) {
+    const prev = result[result.length - 1];
+    if (
+      prev &&
+      prev.direction === log.direction &&
+      prev.type === log.type &&
+      prev.status === log.status
+    ) {
+      prev.items.push(log);
+    } else {
+      result.push({ ...log, items: [log] });
+    }
+  }
+  return result;
+}
+
 export default function HistoryScreen({
   callLogs,
   isStudentOnline = true,
   onStartCall,
+  onOfflineAttempt,
   onNavigate,
   onLogout,
 }) {
   const [historyFilter, setHistoryFilter] = useState('all');
+  const [selectedEntry, setSelectedEntry] = useState(null);
+
+  const missedCount = callLogs.filter((l) => l.status === 'cancelled').length;
 
   const filteredLogs = callLogs.filter((log) => {
     if (historyFilter === 'missed') return log.status === 'cancelled';
@@ -56,7 +79,9 @@ export default function HistoryScreen({
                     : 'text-[#665C54] hover:text-[#181411]'
                 }`}
               >
-                {tab.label}
+                {tab.id === 'missed' && missedCount > 0
+                  ? `${tab.label} (${missedCount})`
+                  : tab.label}
               </button>
             );
           })}
@@ -76,10 +101,11 @@ export default function HistoryScreen({
                 {dateLabel}
               </div>
 
-              {logs.map((log) => {
+              {groupConsecutiveLogs(logs).map((log) => {
                 const isMissed = log.status === 'cancelled';
                 const isVideo = log.type === 'video';
                 const isIncoming = log.direction === 'incoming';
+                const count = log.items.length;
                 const badgeBg = isMissed
                   ? '#FDECEC'
                   : isIncoming
@@ -99,7 +125,16 @@ export default function HistoryScreen({
                 return (
                   <div
                     key={log.id}
-                    className="flex items-center justify-between pl-5 pr-4 py-3.5 border-b border-[#F5F5F5] hover:bg-[#FAFAFA] transition-colors"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelectedEntry(log)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedEntry(log);
+                      }
+                    }}
+                    className="flex items-center justify-between pl-5 pr-4 py-3.5 border-b border-[#F5F5F5] hover:bg-[#FAFAFA] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div
@@ -128,6 +163,7 @@ export default function HistoryScreen({
                           }}
                         >
                           {titleLabel}
+                          {count > 1 ? ` (${count})` : ''}
                         </div>
                         <div
                           className="flex items-center gap-2 text-[12px] text-[#665C54] mt-1"
@@ -149,9 +185,17 @@ export default function HistoryScreen({
                     <div className="flex items-center shrink-0">
                       <button
                         type="button"
-                        disabled={!isStudentOnline}
-                        onClick={() => onStartCall(isVideo ? 'video' : 'voice')}
-                        className="w-10 h-10 rounded-[10px] bg-[#FDF4F1] hover:bg-[#FAE5DF] flex items-center justify-center text-[#A04029] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (!isStudentOnline) {
+                            onOfflineAttempt?.();
+                            return;
+                          }
+                          onStartCall(isVideo ? 'video' : 'voice');
+                        }}
+                        className={`w-10 h-10 rounded-[10px] bg-[#FDF4F1] hover:bg-[#FAE5DF] flex items-center justify-center text-[#A04029] cursor-pointer transition-colors ${
+                          !isStudentOnline ? 'opacity-40' : ''
+                        }`}
                         aria-label="Call back"
                       >
                         {isVideo ? (
@@ -170,6 +214,14 @@ export default function HistoryScreen({
       </main>
 
       <BottomNav active="history" onNavigate={onNavigate} />
+
+      <CallDetailsSheet
+        entry={selectedEntry}
+        isStudentOnline={isStudentOnline}
+        onClose={() => setSelectedEntry(null)}
+        onStartCall={onStartCall}
+        onOfflineAttempt={onOfflineAttempt}
+      />
     </div>
   );
 }

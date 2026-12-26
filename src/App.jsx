@@ -193,6 +193,9 @@ export default function App() {
             callLogs={callLogs}
             isStudentOnline={isStudentOnline}
             onStartCall={(type) => call.startCall(type, screen)}
+            onOfflineAttempt={() =>
+              showToast('Student is offline during closed hours')
+            }
             onNavigate={setScreen}
             onLogout={handleRequestLogout}
           />
