@@ -101,7 +101,7 @@ export default function OtpScreen({
         </p>
 
         {/* 6-digit OTP Inputs (48px Height & 16px Radius on 8pt Grid) */}
-        <div className="grid grid-cols-6 gap-2 mt-6" onPaste={handleOtpPaste}>
+        <div className="grid grid-cols-6 gap-2 mt-4" onPaste={handleOtpPaste}>
           {otp.map((digit, i) => (
             <input
               key={i}

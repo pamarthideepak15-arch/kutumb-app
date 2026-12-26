@@ -51,7 +51,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
 
         <label
           htmlFor="parent-phone-input"
-          className="block text-[13.5px] font-medium text-[#181411] mt-6 mb-2"
+          className="block text-[13.5px] font-medium text-[#181411] mt-4 mb-2"
         >
           Mobile number
         </label>
