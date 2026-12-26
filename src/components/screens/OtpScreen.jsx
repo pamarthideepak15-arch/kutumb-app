@@ -85,12 +85,12 @@ export default function OtpScreen({
       {/* Bottom White Sheet Matching Login Sheet Geometry */}
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 -mt-12 sm:-mt-14 flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(20px,env(safe-area-inset-bottom))] sm:pb-6"
+        className="relative z-10 -mt-12 sm:-mt-14 flex-1 flex flex-col bg-white rounded-t-[24px] px-6 pt-6 pb-[max(24px,env(safe-area-inset-bottom))] sm:pb-6"
       >
         <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-[#181411] leading-tight">
           Enter verification code
         </h1>
-        <p className="text-[14.5px] font-normal text-[#525252] mt-1.5 whitespace-nowrap">
+        <p className="text-[14.5px] font-normal text-[#525252] mt-2 whitespace-nowrap">
           6-digit code sent to{' '}
           <span
             className="font-medium text-[#181411]"
@@ -100,8 +100,8 @@ export default function OtpScreen({
           </span>
         </p>
 
-        {/* 6-digit OTP Inputs (Matching 50px Height & 16px Radius) */}
-        <div className="grid grid-cols-6 gap-2 mt-5" onPaste={handleOtpPaste}>
+        {/* 6-digit OTP Inputs (48px Height & 16px Radius on 8pt Grid) */}
+        <div className="grid grid-cols-6 gap-2 mt-6" onPaste={handleOtpPaste}>
           {otp.map((digit, i) => (
             <input
               key={i}
@@ -123,7 +123,7 @@ export default function OtpScreen({
                     ?.scrollIntoView({ block: 'end', behavior: 'smooth' });
                 }, 180);
               }}
-              className={`h-[50px] text-center text-[20px] font-semibold rounded-[16px] border bg-white transition-all focus:outline-none focus:border-[#00AB81] focus:ring-2 focus:ring-[#00AB81]/15 ${
+              className={`h-[48px] text-center text-[20px] font-semibold rounded-[16px] border bg-white transition-all focus:outline-none focus:border-[#00AB81] focus:ring-2 focus:ring-[#00AB81]/15 ${
                 digit ? 'border-[#A3A3A3] text-[#181411]' : 'border-[#D4D4D4] text-[#181411]'
               }`}
               style={{ fontVariantNumeric: 'tabular-nums' }}
@@ -132,7 +132,7 @@ export default function OtpScreen({
         </div>
 
         {/* Resend & Change Number Row Above CTA */}
-        <div className="flex items-center justify-between mt-3.5 text-[13px]">
+        <div className="flex items-center justify-between mt-4 text-[13px]">
           <span className="text-[#525252]">
             {resendTimer > 0 ? (
               <>
@@ -168,7 +168,7 @@ export default function OtpScreen({
 
         <button
           type="submit"
-          className="w-full h-[50px] mt-4 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
+          className="w-full h-[48px] mt-4 rounded-[16px] text-[15.5px] font-medium text-white transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
           style={{
             backgroundColor: isOtpComplete
               ? COLORS.brandPrimary
@@ -178,7 +178,7 @@ export default function OtpScreen({
           Verify &amp; Continue
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#525252] mt-4">
+        <div className="flex items-center justify-center gap-2 text-[12.5px] text-[#525252] mt-4">
           <ShieldCheckIcon className="w-4 h-4 text-[#00AB81]" />
           <span>Secured with one-time verification</span>
         </div>

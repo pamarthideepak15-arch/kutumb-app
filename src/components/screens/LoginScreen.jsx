@@ -40,23 +40,23 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
       {/* Bottom White Sheet with Curved Top Shape */}
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 -mt-12 sm:-mt-14 flex-1 flex flex-col bg-white rounded-t-[28px] px-6 pt-6 pb-[max(20px,env(safe-area-inset-bottom))] sm:pb-6"
+        className="relative z-10 -mt-12 sm:-mt-14 flex-1 flex flex-col bg-white rounded-t-[24px] px-6 pt-6 pb-[max(24px,env(safe-area-inset-bottom))] sm:pb-6"
       >
         <h1 className="text-[22px] font-semibold tracking-[-0.01em] text-[#181411] leading-tight">
           Parent sign in
         </h1>
-        <p className="text-[14.5px] font-normal text-[#525252] mt-1.5">
+        <p className="text-[14.5px] font-normal text-[#525252] mt-2">
           Enter your hostel-registered number.
         </p>
 
         <label
           htmlFor="parent-phone-input"
-          className="block text-[13.5px] font-medium text-[#181411] mt-5 mb-2"
+          className="block text-[13.5px] font-medium text-[#181411] mt-6 mb-2"
         >
           Mobile number
         </label>
 
-        <div className="flex items-center h-[50px] bg-white border border-[#D4D4D4] focus-within:border-[#00AB81] focus-within:ring-2 focus-within:ring-[#00AB81]/15 rounded-[16px] px-4 transition-all">
+        <div className="flex items-center h-[48px] bg-white border border-[#D4D4D4] focus-within:border-[#00AB81] focus-within:ring-2 focus-within:ring-[#00AB81]/15 rounded-[16px] px-4 transition-all">
           <ModernSmartphoneIcon
             className="w-[18px] h-[18px] text-[#00AB81] mr-2.5 shrink-0"
           />
@@ -91,7 +91,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
         <button
           type="submit"
           disabled={!isPhoneValid}
-          className="w-full h-[50px] mt-4 rounded-[16px] text-[15.5px] font-medium flex items-center justify-center gap-2 text-white transition-all active:scale-[0.99] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
+          className="w-full h-[48px] mt-4 rounded-[16px] text-[15.5px] font-medium flex items-center justify-center gap-2 text-white transition-all active:scale-[0.99] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00AB81]"
           style={{
             backgroundColor: COLORS.brandPrimary,
           }}
@@ -100,7 +100,7 @@ export default function LoginScreen({ phone, onPhoneChange, onContinue }) {
           <ModernArrowRightIcon className="w-[18px] h-[18px]" />
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-[#525252] mt-4">
+        <div className="flex items-center justify-center gap-2 text-[12.5px] text-[#525252] mt-4">
           <ShieldCheckIcon className="w-4 h-4 text-[#00AB81]" />
           <span>Secured with one-time verification</span>
         </div>
